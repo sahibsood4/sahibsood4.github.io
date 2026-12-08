@@ -1,32 +1,525 @@
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sahib Sood | Program Manager & Software Engineer</title>
-    <meta name="description" content="Sahib Sood - Program Manager | Software Engineer | SQL | Python | Power BI | Driving Data-Driven Decisions" />
-    <meta name="author" content="Sahib Sood" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahib Singh Sood Portfolio</title>
+<meta name="claude:search" content="Portfolio website of Sahib Singh Sood, a Dynamics 365 CE and Power Platform developer. A dark single-page site with glass-style cards over a live 3D scene of twisting mirror-finish ribbons. It covers a LocateOS case study with an architecture diagram, Power Platform projects, an experience timeline, skills, education and contact. Personal site, resume site, developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a live 3D glass scene sits behind the page on the right; every piece of
+   content is a pane of frosted glass floating in front of it. Single dark theme by choice. */
+:root{
+  color-scheme:dark;
+  --bg:#05070d;--ink:#f2f5fa;--muted:#a9b3c6;--ice:#6fe3ff;--warm:#ffb070;--ok:#5ee6a8;
+  --pane:rgba(14,19,32,.46);--rim:rgba(255,255,255,.34);
+  --display:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:26px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(60vw 50vh at 85% 20%,rgba(63,216,255,.14),transparent 70%),radial-gradient(50vw 50vh at 70% 80%,rgba(255,94,122,.12),transparent 70%);background-attachment:fixed}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section.wrap{padding-block:clamp(44px,7vw,88px)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:600;line-height:1.12;text-shadow:0 2px 30px rgba(5,7,13,.8)}
+.label{font:500 .76rem/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ice)}
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(22px,3.5vw,38px);max-width:38ch}
+.sec-head.long{max-width:62ch}
+.sec-head p{margin:0;text-shadow:0 1px 24px rgba(5,7,13,.9)}
 
-    <meta property="og:title" content="Sahib Sood | Program Manager & Software Engineer" />
-    <meta property="og:description" content="Sahib Sood - Program Manager | Software Engineer | SQL | Python | Power BI | Driving Data-Driven Decisions" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://sahibsood4.github.io/lovable-uploads/og.png" />
+/* ---------- liquid glass ---------- */
+.card{position:relative;border-radius:var(--r);background:linear-gradient(160deg,rgba(26,33,52,.86),rgba(11,15,26,.86));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 40px rgba(255,255,255,.03),0 30px 60px -30px rgba(0,0,0,.7);
+  --mx:50%;--my:0%;--rx:0deg;--ry:0deg}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.16),transparent 60%);opacity:0;transition:opacity .35s}
+.card:hover::before{opacity:1}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,var(--rim),rgba(255,255,255,.04) 35%,rgba(255,255,255,.04) 65%,rgba(255,255,255,.22));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.stat,.project,.cred{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out}
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://sahibsood4.github.io/lovable-uploads/og.png" />
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-CKbJKjjY.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DUlAinAJ.css">
-  </head>
+header{position:fixed;top:14px;left:0;right:0;z-index:10;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+nav{max-width:100%;overflow-x:auto;white-space:nowrap;pointer-events:auto;display:flex;align-items:center;gap:clamp(10px,3vw,24px);padding:10px clamp(14px,3vw,22px);border-radius:999px;font:500 .9rem/1 var(--body)}
+nav a{text-decoration:none;color:var(--muted);padding:6px 2px;transition:color .2s}
+nav a:hover{color:var(--ink)}
+nav.card{background:var(--pane);-webkit-backdrop-filter:blur(16px) saturate(190%);backdrop-filter:blur(16px) saturate(190%)}
+nav .mark{font:700 .85rem/1 var(--display);color:var(--ink)}
 
-  <body>
-    <div id="root"></div>
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
-  </body>
+section.hero{padding-top:clamp(120px,18vh,190px);padding-bottom:clamp(36px,5vw,64px)}
+.hero-copy{max-width:640px;display:flex;flex-direction:column;gap:22px}
+h1{font-size:clamp(2.5rem,7.2vw,5.8rem);font-weight:700;line-height:.98;
+  background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.62));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 40px rgba(5,7,13,.6))}
+.lede{font-size:clamp(1.05rem,1.6vw,1.22rem);max-width:56ch;margin:0;text-shadow:0 1px 24px rgba(5,7,13,.9)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;padding:13px 22px;border-radius:999px;text-decoration:none;font:600 .95rem/1 var(--body);cursor:pointer;border:0;color:var(--ink)}
+.btn.solid{background:linear-gradient(120deg,#fff,#dff6ff);color:#05070d;box-shadow:0 10px 40px -10px rgba(111,227,255,.6)}
+.btn:hover{filter:brightness(1.1)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(40px,7vw,80px)}
+.stat{padding:22px;display:flex;flex-direction:column;gap:6px}
+.stat b{font:700 clamp(1.7rem,3.2vw,2.5rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.92rem;line-height:1.35}
+.hero-copy>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}.hero-copy>*:nth-child(4){animation-delay:.24s}.hero-copy>*:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+
+.status{font:500 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px;color:var(--ok);background:rgba(94,230,168,.1);box-shadow:inset 0 0 0 1px rgba(94,230,168,.3)}
+.running .status{color:var(--ice);background:rgba(111,227,255,.1);box-shadow:inset 0 0 0 1px rgba(111,227,255,.3)}
+.open{align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
+.open::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0;padding:6px 0 0;list-style:none}
+.chips li{font:500 .74rem/1 var(--mono);padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+
+.ls-top{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-bottom:18px}
+.arch{padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;min-width:0}
+.arch-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.arch-row.one{grid-template-columns:1fr}
+.tier{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);display:flex;flex-direction:column;gap:4px;min-width:0}
+.tier b{font:600 1rem/1.3 var(--display)}
+.tier span{font:400 .78rem/1.45 var(--mono);color:var(--muted)}
+.tier em{font:500 .68rem/1 var(--mono);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);margin-bottom:4px}
+.pipe{height:26px;display:flex;justify-content:center}
+.pipe::before{content:"";width:2px;background:linear-gradient(var(--ice),rgba(111,227,255,.2));opacity:.7}
+.ls-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.ls-stats .stat{justify-content:center}
+.caps,.stack{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.cap,.skill{grid-column:span 2;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cap.wide,.skill.wide{grid-column:span 3}
+.cap h3,.skill h3,.cred h3{font-size:1.03rem;font-weight:600;line-height:1.35}
+.cap ul,.job ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:.96rem;display:flex;flex-direction:column;gap:7px}
+.cap ul b,.job ul b{color:var(--ink);font-weight:600}
+.skill .chips{margin:0;padding:0}
+
+.projects,.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.project{padding:28px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.project .metric{font:700 clamp(1.4rem,2.4vw,1.9rem)/1.08 var(--display);background:linear-gradient(110deg,var(--ice),#fff 45%,var(--warm));-webkit-background-clip:text;background-clip:text;color:transparent}
+.project .metric small{display:block;font:500 .76rem/1.4 var(--mono);letter-spacing:.06em;-webkit-text-fill-color:var(--muted);margin-top:8px;text-transform:uppercase}
+.project h3{font-size:1.05rem;font-weight:600;line-height:1.3}
+.project p,.cred p{margin:0;color:var(--muted);font-size:.97rem}
+.cred{padding:26px;display:flex;flex-direction:column;gap:8px;min-width:0}
+
+.run{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:28px 1fr;gap:clamp(12px,2vw,22px)}
+.rail{position:relative;display:flex;justify-content:center}
+.rail::before{content:"";position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(var(--ice),rgba(111,227,255,.15));opacity:.5}
+.step:first-child .rail::before{top:34px}
+.step:last-child .rail::before{bottom:calc(100% - 34px)}
+.rail i{position:relative;margin-top:26px;width:16px;height:16px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(94,230,168,.18),0 0 18px rgba(94,230,168,.7)}
+.step.running .rail i{background:var(--ice);box-shadow:0 0 0 4px rgba(111,227,255,.18),0 0 18px rgba(111,227,255,.8);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(111,227,255,0),0 0 26px rgba(111,227,255,.9)}}
+.job{margin-bottom:18px;padding:24px clamp(18px,3vw,30px);min-width:0}
+.job-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.job h3{font-size:clamp(1rem,1.8vw,1.2rem);font-weight:600}
+.job .role{color:var(--muted)}
+.job .when{margin-left:auto;font:400 .8rem/1.4 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.job ul{margin-top:14px;max-width:80ch}
+
+.contact{padding:clamp(32px,6vw,68px);display:flex;flex-direction:column;gap:22px;align-items:flex-start;border-radius:36px}
+.contact h2{font-size:clamp(1.6rem,4vw,2.8rem);max-width:22ch;text-shadow:none}
+.mail{font:500 clamp(1rem,2.4vw,1.45rem)/1.2 var(--mono);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);overflow-wrap:anywhere}
+.mail:hover{border-color:var(--ice);color:var(--ice)}
+#copy{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+footer{padding:28px 0 44px;color:var(--muted);font:400 .8rem/1.5 var(--mono)}
+
+@media (max-width:820px){#scene{opacity:.4}} /* ribbon passes behind body text on narrow screens */
+@media (max-width:900px){
+  .projects,.creds,.ls-top{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .skill,.skill.wide,.cap,.cap.wide{grid-column:span 6}
+  .job .when{margin-left:0;width:100%}
+}
+@media (max-width:520px){.arch-row{grid-template-columns:1fr}nav{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header>
+  <nav class="card" aria-label="Sections">
+    <a class="mark" href="#top">SSS</a>
+    <a href="#locateos">LocateOS</a>
+    <a href="#work">Projects</a>
+    <a href="#history">Experience</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <span class="label">Dynamics 365 CE · Power Platform Developer</span>
+      <h1>Sahib Singh Sood</h1>
+      <p class="lede">I build model-driven Power Apps, Dataverse solutions and Power Automate flows for enterprise teams. When configuration runs out, I extend Dynamics 365 with C#/.NET plug-ins and JavaScript, and wire it to REST APIs, Azure SQL, Azure Functions and SharePoint. Most recently I led the build of LocateOS, an 811 ticket management platform, as its only engineer across mobile, web and API.</p>
+      <div class="cta">
+        <a class="btn solid" href="#locateos">See the work</a>
+        <a class="btn card" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat card"><b>6+</b><span>years on Dynamics 365 and Power Platform</span></div>
+      <div class="stat card"><b>20</b><span>Power Apps built or enhanced</span></div>
+      <div class="stat card"><b>75+</b><span>Power Automate flows delivered</span></div>
+      <div class="stat card"><b>6</b><span>organizations, from healthcare to food</span></div>
+    </div>
+  </section>
+
+  <section id="locateos" class="wrap">
+    <div class="sec-head long">
+      <span class="label">Featured build · Skytec Global</span>
+      <h2>LocateOS</h2>
+      <p>A cloud-native B2B SaaS platform for 811 utility locate ticket management, built to replace a legacy ticketing system for a US utility locating contractor working across Georgia, Tennessee and Illinois. I joined Skytec as its first hire and led the build end to end as the only engineer, using AI-assisted tooling, from the first commit through app store release and production operations.</p>
+    </div>
+    <div class="ls-top">
+      <div class="arch card" role="img" aria-label="Architecture: a React Native mobile app and a Next.js web dashboard call a Python Azure Functions API, which sits on Azure SQL and connects to 811 one-call centers, Twilio and Microsoft Entra ID.">
+        <div class="arch-row">
+          <div class="tier"><em>Mobile</em><b>Field locator app</b><span>React Native · Expo · iOS and Android</span></div>
+          <div class="tier"><em>Web</em><b>Operations dashboard</b><span>Next.js · React · theme engine</span></div>
+        </div>
+        <div class="pipe"></div>
+        <div class="arch-row one">
+          <div class="tier"><em>API</em><b>Python Azure Functions</b><span>~100 REST endpoints · JWT auth · webhooks · five-role access model</span></div>
+        </div>
+        <div class="pipe"></div>
+        <div class="arch-row">
+          <div class="tier"><em>Data and identity</em><b>Azure SQL</b><span>Blob Storage · Entra ID SSO · Application Insights · geo-replica</span></div>
+          <div class="tier"><em>Connected systems</em><b>811 one-call centers</b><span>GA811 · TN811 · JULIE · IRTH · Twilio</span></div>
+        </div>
+      </div>
+      <div class="ls-stats">
+        <div class="stat card"><b>~100</b><span>API endpoints</span></div>
+        <div class="stat card"><b>~72k</b><span>historical tickets backfilled</span></div>
+        <div class="stat card"><b>300+</b><span>automated tests on every PR</span></div>
+        <div class="stat card"><b>3</b><span>states served: GA, TN, IL</span></div>
+      </div>
+    </div>
+    <div class="caps">
+      <article class="cap card">
+        <h3>Product build</h3>
+        <ul>
+          <li>Three-tier platform: <b>React Native</b> mobile app, <b>Next.js</b> dashboard and a <b>Python Azure Functions</b> API on Azure SQL.</li>
+          <li>Role-based access for Admin, Manager, Supervisor and Locator, plus a restricted client-viewer role.</li>
+          <li>Field features: ticket responses, work orders, GPS timeclock, photo capture, DTL and Watch &amp; Protect forms, workload manager, billing and productivity reports.</li>
+          <li>Rebuilt the mobile photo pipeline with background uploads and server-confirmed cleanup.</li>
+        </ul>
+      </article>
+      <article class="cap card">
+        <h3>Integrations</h3>
+        <ul>
+          <li>Webhook-based live ticket ingestion from IRTH, with a backfill of <b>~72,000 tickets</b>.</li>
+          <li>Direct one-call center links: an FNCA Open Ticket receiver for GA811 and a GeoCall Bulk Positive Response submitter for GA811 and TN811.</li>
+          <li>SENTRi ticket feed and response codes for Illinois (JULIE).</li>
+          <li>Automated emergency call chain on <b>Twilio</b> with escalation and audit trails.</li>
+          <li><b>Microsoft Entra ID</b> single sign-on (PKCE, multi-tenant).</li>
+        </ul>
+      </article>
+      <article class="cap card">
+        <h3>Cloud and DevOps</h3>
+        <ul>
+          <li>Migrated production from Azure Central India to <b>West US 2</b> with a geo-replica for rollback and a compatibility gateway for older mobile builds.</li>
+          <li>Separate dev environment on a <b>PII-masked</b> copy of the production database.</li>
+          <li>Branch protection, CODEOWNERS, <b>pytest CI</b> on every PR and a gated production deploy.</li>
+          <li>Shipped through App Store review, TestFlight pilots and Google Play closed testing.</li>
+        </ul>
+      </article>
+      <article class="cap wide card">
+        <h3>AI-assisted engineering</h3>
+        <ul>
+          <li>Set up a multi-agent <b>Claude Code</b> workflow (fixer, PR reviewer, read-only investigator) with a least-privilege Azure identity, guard hooks and an operating manual.</li>
+          <li>Used it to diagnose and fix production issues, including a long-standing webhook data-loss bug.</li>
+        </ul>
+      </article>
+      <article class="cap wide card">
+        <h3>Team and stakeholders</h3>
+        <ul>
+          <li>Built and led a <b>four-engineer support team</b> on a 24-hour rota, with a runbook and access model.</li>
+          <li>Wrote a twelve-document suite covering architecture, SOPs, security, disaster recovery, training and go-live.</li>
+          <li>Worked directly with client operations leads, one-call center contacts and the utility's integration team.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="work" class="wrap">
+    <div class="sec-head">
+      <span class="label">Selected projects</span>
+      <h2>Power Platform work for enterprise clients.</h2>
+    </div>
+    <div class="projects">
+      <article class="project card">
+        <div class="metric">≈40% less manual effort<small>300+ users · Flora Food Group</small></div>
+        <h3>Process Digitization</h3>
+        <p>Replaced spreadsheet-driven processes with 5 Power Apps and 20+ automated approval flows, integrated with REST APIs, Azure SQL and SharePoint.</p>
+        <ul class="chips"><li>Power Apps</li><li>Power Automate</li><li>Dataverse</li></ul>
+      </article>
+      <article class="project card">
+        <div class="metric">4 apps on 25+ tables<small>Sales and operations</small></div>
+        <h3>Sales Management</h3>
+        <p>Centralized sales activities in 4 model-driven apps, configured Dataverse relationships and business process flows, and automated sales and operations workflows.</p>
+        <ul class="chips"><li>Model-driven apps</li><li>Dataverse</li><li>Business process flows</li></ul>
+      </article>
+      <article class="project card">
+        <div class="metric">≈35% faster claims<small>100+ staff · Healthcare</small></div>
+        <h3>Healthcare Claims Processing</h3>
+        <p>Configured forms, views and business rules, added C# and JavaScript validations, and used APIs and automated approvals to cut claim processing time.</p>
+        <ul class="chips"><li>CRM customization</li><li>C# plug-ins</li><li>Integrations</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="history" class="wrap">
+    <div class="sec-head">
+      <span class="label">Experience</span>
+      <h2>Six-plus years of enterprise delivery.</h2>
+    </div>
+    <ol class="run">
+      <li class="step running">
+        <div class="rail"><i></i></div>
+        <article class="job card">
+          <div class="job-top"><span class="status">Running</span><h3>Skytec Global</h3><span class="role">Senior Software Engineer · Technical lead, LocateOS</span><span class="when">May 2026 – Present</span></div>
+          <ul>
+            <li>Joined as the company's <b>first hire</b> and technical lead for <b>LocateOS</b>, an 811 ticket management SaaS platform, and led its build end to end as the only engineer.</li>
+            <li>Shipped a <b>React Native</b> mobile app, a <b>Next.js</b> web dashboard and a <b>Python Azure Functions</b> API with about 100 endpoints on Azure SQL.</li>
+            <li>Integrated the GA811, TN811 and JULIE one-call systems, Twilio emergency calling and Microsoft Entra ID single sign-on.</li>
+            <li>Migrated production to Azure West US 2 and set up CI with <b>300+ tests</b> and gated deploys.</li>
+            <li>Built and led a <b>four-engineer support team</b> on a 24-hour rota.</li>
+            <li>Lead support and enhancements for the Dynamics 365 CRM system, including <b>12+ Dataverse tables</b> and 3 model-driven Power Apps used by <b>150+ users</b>.</li>
+          </ul>
+        </article>
+      </li>
+      <li class="step">
+        <div class="rail"><i></i></div>
+        <article class="job card">
+          <div class="job-top"><span class="status">Succeeded</span><h3>Happiest Minds Technologies</h3><span class="role">Senior Software Engineer · client assignment</span><span class="when">Oct 2025 – May 2026 · 7 mo</span></div>
+          <ul>
+            <li>Delivered <b>5 Power Apps solutions</b> for Flora Food Group, replacing manual and spreadsheet-driven processes for <b>300+ users</b>.</li>
+            <li>Built <b>20+ Power Automate flows</b> for approvals, notifications and data synchronization, cutting manual effort by about 40%.</li>
+            <li>Extended model-driven apps with <b>10+ C#/.NET plug-ins</b> and JavaScript validations beyond native Dataverse configuration.</li>
+            <li>Worked with international stakeholders on requirements, testing, deployments and root-cause troubleshooting.</li>
+          </ul>
+        </article>
+      </li>
+      <li class="step">
+        <div class="rail"><i></i></div>
+        <article class="job card">
+          <div class="job-top"><span class="status">Succeeded</span><h3>Prakash Software Solutions</h3><span class="role">Software Engineer</span><span class="when">May 2023 – Jun 2024 · 1 yr 1 mo</span></div>
+          <ul>
+            <li>Developed <b>4 sales and operations model-driven apps</b> on 25+ Dataverse tables, with relationships and business process flows.</li>
+            <li>Automated <b>15+ compliance and approval workflows</b>, reducing approval turnaround from <b>3 days to 1 day</b>.</li>
+            <li>Implemented C# plug-ins and JavaScript validations, and connected applications to REST APIs and Azure SQL.</li>
+          </ul>
+        </article>
+      </li>
+      <li class="step">
+        <div class="rail"><i></i></div>
+        <article class="job card">
+          <div class="job-top"><span class="status">Succeeded</span><h3>Sopra Steria</h3><span class="role">Software Engineer</span><span class="when">Aug 2022 – May 2023 · 9 mo</span></div>
+          <ul>
+            <li>Built <b>3 model-driven apps</b> for HR and finance, and embedded <b>6 Power BI dashboards</b> to track onboarding and operational KPIs.</li>
+            <li>Resolved <b>20+ production issues per month</b> within SLA, and investigated performance bottlenecks in an Agile delivery team.</li>
+          </ul>
+        </article>
+      </li>
+      <li class="step">
+        <div class="rail"><i></i></div>
+        <article class="job card">
+          <div class="job-top"><span class="status">Succeeded</span><h3>One For Edits</h3><span class="role">Software Engineer</span><span class="when">Apr 2021 – May 2022 · 1 yr 1 mo</span></div>
+          <ul>
+            <li>Built <b>25+ Power Automate flows</b> connecting SharePoint, ERP systems and Outlook, reducing repetitive data entry by about 30%.</li>
+            <li>Created <b>4 custom connectors</b> and 10+ reusable components, and built 3 model-driven apps for client project workflows.</li>
+          </ul>
+        </article>
+      </li>
+      <li class="step">
+        <div class="rail"><i></i></div>
+        <article class="job card">
+          <div class="job-top"><span class="status">Succeeded</span><h3>AJS Healthcare</h3><span class="role">Software Engineer</span><span class="when">Mar 2019 – Apr 2021 · 2 yr 1 mo</span></div>
+          <ul>
+            <li>Built <b>2 model-driven applications</b> for scheduling and claims used by 100+ staff.</li>
+            <li>Automated claims approvals and notifications with <b>15+ flows</b>, cutting claim processing time by about 35%.</li>
+            <li>Implemented C# and JavaScript validation logic, integrated Azure SQL and third-party APIs, and built 8 Power BI reports.</li>
+          </ul>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <section id="stack" class="wrap">
+    <div class="sec-head">
+      <span class="label">Stack</span>
+      <h2>Configuration first. Code where it counts.</h2>
+    </div>
+    <div class="stack">
+      <div class="skill card wide"><h3>Dynamics 365 CE</h3><ul class="chips"><li>Dataverse tables and relationships</li><li>Forms and views</li><li>Business rules</li><li>Business process flows</li><li>Security roles</li><li>Solution management</li></ul></div>
+      <div class="skill card wide"><h3>Power Platform</h3><ul class="chips"><li>Model-driven apps</li><li>Canvas apps</li><li>Power Automate cloud flows</li><li>Approvals</li><li>Custom connectors</li><li>Power BI</li></ul></div>
+      <div class="skill card"><h3>Languages</h3><ul class="chips"><li>C#</li><li>.NET</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>T-SQL</li><li>PowerShell</li></ul></div>
+      <div class="skill card"><h3>Frontend and mobile</h3><ul class="chips"><li>React Native</li><li>Expo</li><li>Next.js</li><li>React</li></ul></div>
+      <div class="skill card"><h3>Cloud and Azure</h3><ul class="chips"><li>Azure Functions</li><li>Azure SQL</li><li>App Service</li><li>Blob Storage</li><li>Application Insights</li><li>Entra ID</li></ul></div>
+      <div class="skill card"><h3>DevOps</h3><ul class="chips"><li>GitHub Actions</li><li>CI/CD</li><li>pytest</li><li>Azure DevOps</li><li>App Store and Google Play release</li></ul></div>
+      <div class="skill card"><h3>Integrations</h3><ul class="chips"><li>REST APIs</li><li>Webhooks</li><li>Twilio</li><li>SharePoint</li><li>811 one-call systems</li><li>ERP integration</li></ul></div>
+      <div class="skill card"><h3>AI tooling</h3><ul class="chips"><li>Claude Code</li><li>Multi-agent workflows</li><li>AI-assisted development</li></ul></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head">
+      <span class="label">Credentials</span>
+      <h2>Exam and education.</h2>
+    </div>
+    <div class="creds">
+      <div class="cred card"><span class="label">Microsoft exam</span><h3>PL-400: Power Platform Developer</h3><p>Exam passed</p></div>
+      <div class="cred card"><span class="label">May 2025</span><h3>Master of Science, Business Analytics</h3><p>SMU Cox School of Business, Dallas, Texas</p></div>
+      <div class="cred card"><span class="label">2022</span><h3>Bachelor of Technology, Information Technology</h3><p>Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore, India</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="contact card">
+      <span class="label">Contact</span>
+      <h2>Get in touch</h2>
+      <a class="mail" href="mailto:sahibsood4@gmail.com">sahibsood4@gmail.com</a>
+      <button class="btn" id="copy" type="button">Copy email</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Sahib Singh Sood · Dynamics 365 CE and Power Platform Developer</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- glass panes: pointer highlight + tilt ---------- */
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.card'); if (!c) return;
+  const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+  if (!reduce && c.matches('.stat,.project,.cred')) { c.style.setProperty('--rx', (.5 - y) * 9 + 'deg'); c.style.setProperty('--ry', (x - .5) * 11 + 'deg'); }
+});
+document.querySelectorAll('.stat,.project,.cred').forEach(c => c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }));
+
+/* ---------- copy email ---------- */
+document.getElementById('copy').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('sahibsood4@gmail.com'); b.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren(document.querySelector('.mail')); b.textContent = 'Selected. Press copy'; }
+  setTimeout(() => b.textContent = 'Copy email', 2200);
+});
+
+/* ---------- 3D: twisting mirror ribbons ---------- */
+(function () {
+  const cv = document.getElementById('scene');
+  const bail = () => cv.remove();
+  if (!window.THREE) return bail();
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); }
+  catch { return bail(); }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x05070d);
+  const FOV = 35, DIST = 8, cam = new THREE.PerspectiveCamera(FOV, 1, .1, 100);
+  cam.position.z = DIST;
+
+  // Painted light studio: bright as the reflection environment, dim as the backdrop.
+  function paint(w, h, k, boxes) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d');
+    x.fillStyle = '#05070d'; x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'lighter';
+    const glow = (cx, cy, r, col, a) => {
+      const g = x.createRadialGradient(cx * w, cy * h, 0, cx * w, cy * h, r * w);
+      g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.globalAlpha = a * k; x.fillStyle = g; x.fillRect(0, 0, w, h);
+    };
+    glow(.2, .38, .26, '#3fd8ff', .95); glow(.62, .3, .24, '#ff5e7a', .95);
+    glow(.82, .62, .2, '#ffb070', .9); glow(.42, .78, .28, '#6a4cff', .7);
+    if (boxes) { x.globalAlpha = 1; x.fillStyle = '#fff'; x.fillRect(.08 * w, .1 * h, .2 * w, .05 * h); x.fillRect(.55 * w, .14 * h, .28 * w, .03 * h); x.fillRect(.3 * w, .88 * h, .16 * w, .03 * h); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  const envSrc = paint(1024, 512, 1, true); envSrc.mapping = THREE.EquirectangularReflectionMapping;
+  scene.environment = new THREE.PMREMGenerator(renderer).fromEquirectangular(envSrc).texture;
+  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(44, 22), new THREE.MeshBasicMaterial({ map: paint(1024, 512, .6, false), toneMapped: false }));
+  backdrop.position.z = -8; scene.add(backdrop);
+  const key = new THREE.DirectionalLight(0xffffff, 2); key.position.set(-3, 4, 5); scene.add(key);
+
+  const uTime = { value: 0 };
+
+  // Ribbon: two long twisting bands, one mirror-finish and one tinted, shaped in the vertex shader.
+  function ribbon() {
+    const g = new THREE.Group(), geo = new THREE.PlaneGeometry(16, 2.6, 200, 20);
+    const mat = (m, ph) => {
+      const uPh = { value: ph };
+      m.side = THREE.DoubleSide;
+      m.onBeforeCompile = s => {
+        s.uniforms.uTime = uTime; s.uniforms.uPh = uPh;
+        s.vertexShader = s.vertexShader
+          .replace('#include <common>', `#include <common>
+            uniform float uTime; uniform float uPh;
+            vec3 rib(vec2 q){
+              float x = q.x, t = uTime + uPh;
+              float a = x*.45 + t*.22 + sin(x*.35 + t*.3)*.9;
+              vec3 p = vec3(x, q.y*cos(a), q.y*sin(a));
+              p.y += sin(x*.45 + t*.35)*.8; p.z += cos(x*.3 + t*.25)*.7;
+              return p;
+            }`)
+          .replace('#include <beginnormal_vertex>', `
+            vec3 p0 = rib(position.xy);
+            vec3 objectNormal = normalize(cross(rib(position.xy + vec2(.02,0.)) - p0, rib(position.xy + vec2(0.,.02)) - p0));`)
+          .replace('#include <begin_vertex>', 'vec3 transformed = p0;');
+      };
+      return m;
+    };
+    const a = new THREE.Mesh(geo, mat(new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .12, iridescence: 1, iridescenceIOR: 1.8, envMapIntensity: 1.7 }), 0));
+    const b = new THREE.Mesh(geo, mat(new THREE.MeshPhysicalMaterial({ color: 0x8fdcff, metalness: 1, roughness: .2, envMapIntensity: 1.5 }), 2.6));
+    b.position.set(.4, -.5, .9); b.scale.setScalar(.8);
+    a.frustumCulled = b.frustumCulled = false; g.add(a, b);
+    return { g, update(t, p, px, py, halfW, narrow) {
+      g.rotation.set(py * .12, px * .15, (narrow ? .5 : 1.05) + .1 * Math.sin(p * 5));
+      g.position.set(narrow ? 0 : halfW * .58, (narrow ? 1.2 : -.2) + .5 * Math.sin(p * 8), -1);
+      g.scale.setScalar(narrow ? .6 : 1);
+    } };
+  }
+
+  const active = ribbon(); scene.add(active.g);
+
+  let narrow = false;
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    narrow = w < 820;
+    if (reduce) draw();
+  }
+  let tx = 0, ty = 0, px = 0, py = 0;
+  addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; });
+  const clock = new THREE.Clock();
+  function draw() {
+    const t = reduce ? 4 : clock.getElapsedTime();
+    px += (tx - px) * .05; py += (ty - py) * .05;
+    const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
+    uTime.value = t;
+    active.update(t, p, px, py, Math.tan(FOV / 2 * Math.PI / 180) * DIST * cam.aspect, narrow);
+    backdrop.position.set(-px * .4, p * 1.5, -8);
+    renderer.render(scene, cam);
+  }
+  addEventListener('resize', resize); resize();
+  if (reduce) { addEventListener('scroll', draw, { passive: true }); draw(); }
+  else renderer.setAnimationLoop(draw);
+})();
+</script>
+</body>
 </html>
